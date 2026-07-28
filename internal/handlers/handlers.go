@@ -35,6 +35,13 @@ func HTMLHandle(w http.ResponseWriter, r *http.Request) {
 func UploadHandle(w http.ResponseWriter, r *http.Request) {
 	var buf bytes.Buffer
 
+	if r.Method == http.MethodGet {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("Ожидается запрос методом POST"))
+		return
+	}
+
 	curDir, err := os.Getwd()
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -88,7 +95,7 @@ func UploadHandle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte(res))
 }
