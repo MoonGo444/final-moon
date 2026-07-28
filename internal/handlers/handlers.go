@@ -19,19 +19,11 @@ func HTMLHandle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	dr := filepath.Dir(curDir)
-
-	dirHTML := filepath.Join(dr, "index.html")
-
-	data, err := os.ReadFile(dirHTML)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
+	dirHTML := filepath.Join(filepath.Dir(curDir), "index.html")
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
-	w.Write(data)
+	http.ServeFile(w, r, dirHTML)
 }
 
 func UploadHandle(w http.ResponseWriter, r *http.Request) {
