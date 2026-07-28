@@ -2,9 +2,11 @@ package handlers
 
 import (
 	"bytes"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/service"
@@ -39,6 +41,15 @@ func UploadHandle(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("Ожидается запрос методом POST"))
+		return
+	}
+
+	contentType := strings.Split(r.Header.Get("Content-Type"), ";")
+
+	if contentType[0] != "multipart/form-data" {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.WriteHeader(http.StatusOK)
+		fmt.Fprintf(w, "Неверный тип контента %s, ожидается multipart/form-data", contentType[0])
 		return
 	}
 
